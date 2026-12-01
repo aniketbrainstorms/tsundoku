@@ -387,17 +387,18 @@ async function handleResend() {
   if (btn) { btn.disabled = false; btn.textContent = 'resend email'; }
   showToast('confirmation email resent');
 }
+const AUTH_OTP_LENGTH = 8; // must match "Email OTP Length" in Supabase → Auth settings
 function onAuthOtpInput() {
   const input = document.getElementById('authOtpInput');
-  input.value = input.value.replace(/\D/g, '').slice(0, 6);
-  if (input.value.length === 6) handleVerifyOtp();
+  input.value = input.value.replace(/\D/g, '').slice(0, AUTH_OTP_LENGTH);
+  if (input.value.length === AUTH_OTP_LENGTH) handleVerifyOtp();
 }
 async function handleVerifyOtp() {
   const email = document.getElementById('authConfirmEmailPill').textContent;
   const token = document.getElementById('authOtpInput').value.trim();
   const errEl = document.getElementById('authOtpError');
   const btn = document.getElementById('authOtpVerifyBtn');
-  if (!token || token.length !== 6) { errEl.style.color = '#c06060'; errEl.textContent = 'enter the 6-digit code.'; return; }
+  if (!token || token.length !== AUTH_OTP_LENGTH) { errEl.style.color = '#c06060'; errEl.textContent = `enter the ${AUTH_OTP_LENGTH}-digit code.`; return; }
   btn.disabled = true; btn.textContent = 'verifying…'; errEl.textContent = '';
   const { error } = await sb.auth.verifyOtp({ email, token, type: 'signup' });
   btn.disabled = false; btn.textContent = 'verify & continue';
