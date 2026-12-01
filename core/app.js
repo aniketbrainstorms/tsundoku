@@ -415,11 +415,18 @@ async function handleAuth() {
     if (password !== confirm) { errEl.style.color = '#c06060'; errEl.textContent = 'passwords don\'t match.'; return; }
   }
   btn.disabled = true; btn.textContent = authMode === 'login' ? 'signing in…' : 'creating account…'; errEl.textContent = '';
-  const { error } = authMode === 'login'
+  const { data, error } = authMode === 'login'
     ? await sb.auth.signInWithPassword({ email, password })
     : await sb.auth.signUp({ email, password });
   btn.disabled = false; btn.textContent = authMode === 'login' ? 'sign in' : 'create account';
   if (error) { errEl.style.color = '#c06060'; errEl.textContent = error.message; return; }
+  // Supabase returns no error for an existing email on signup, just a user with no identities
+  if (authMode === 'signup' && data && data.user && Array.isArray(data.user.identities) && data.user.identities.length === 0) {
+    switchAuthTab('login');
+    errEl.style.color = '#c06060';
+    errEl.textContent = 'an account with this email already exists. sign in instead, or use "forgot password" (or continue with Google if that\'s how you signed up).';
+    return;
+  }
   if (authMode === 'signup') {
     document.getElementById('authConfirmEmailPill').textContent = email;
     document.getElementById('authOtpInput').value = '';
