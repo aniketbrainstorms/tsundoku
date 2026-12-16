@@ -1,5 +1,5 @@
 const { createClient } = supabase;
-const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InJybnJ5c3pndmN0eGFpbnF5dXlyIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzQ4ODg3NTcsImV4cCI6MjA5MDQ2NDc1N30.GkGvfR_ZlGIupbwOOl1BL5gb58M-E2LD5sD7pVl4tso';
+const SUPABASE_ANON_KEY = 'sb_publishable_GxbDQxSFVdP3GHWP9vqTWA_c7cibAhZ';
 const sb = createClient(
   'https://rrnryszgvctxainqyuyr.supabase.co',
   SUPABASE_ANON_KEY
@@ -4185,7 +4185,7 @@ async function fetchAiBookContent(title, author, rawDescription, needGenreThemes
         headers: {
           'Content-Type': 'application/json',
           'apikey': SUPABASE_ANON_KEY,
-          'Authorization': `Bearer ${session?.access_token || SUPABASE_ANON_KEY}`
+          ...(session?.access_token ? { 'Authorization': `Bearer ${session.access_token}` } : {})
         },
         body: JSON.stringify({ prompt, generationConfig: AI_CONTENT_GEN_CONFIG })
       }
@@ -6615,14 +6615,14 @@ window.addEventListener('orientationchange', () => {
 
   async function bfToken() {
     const { data } = await sb.auth.getSession();
-    return data?.session?.access_token || SUPABASE_ANON_KEY;
+    return data?.session?.access_token || null;
   }
 
   async function bfCallGemini(prompt, generationConfig) {
     const token = await bfToken();
     return fetch('https://rrnryszgvctxainqyuyr.supabase.co/functions/v1/gemini-proxy', {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json', 'apikey': SUPABASE_ANON_KEY, 'Authorization': `Bearer ${token}` },
+      headers: { 'Content-Type': 'application/json', 'apikey': SUPABASE_ANON_KEY, ...(token ? { 'Authorization': `Bearer ${token}` } : {}) },
       body: JSON.stringify(generationConfig ? { prompt, generationConfig } : { prompt })
     });
   }
@@ -8063,7 +8063,7 @@ async function psFetchSummary(b, el) {
   try {
     const res = await fetch('https://rrnryszgvctxainqyuyr.supabase.co/functions/v1/shelf-summary', {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json', 'apikey': SUPABASE_ANON_KEY, 'Authorization': `Bearer ${SUPABASE_ANON_KEY}` },
+      headers: { 'Content-Type': 'application/json', 'apikey': SUPABASE_ANON_KEY },
       body: JSON.stringify({ book_id: b.id })
     });
     const data = res.ok ? await res.json() : null;
