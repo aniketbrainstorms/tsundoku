@@ -510,6 +510,78 @@ footer{background:var(--text);padding:40px max(clamp(20px,5vw,60px),var(--safe-l
 .x-ati i u{font-family:serif;font-size:24px;color:#fff;text-decoration:none}
 .x-ati span{font-size:15px;font-weight:500}.x-ati small{display:block;font-size:11px;color:var(--app-muted);font-weight:400}
 .x-off{position:absolute;left:50%;bottom:90px;transform:translate(-50%,10px);opacity:0;background:rgba(15,13,11,.8);border:1px solid var(--app-border);border-radius:100px;padding:8px 16px;font-size:13px;color:var(--app-text);transition:.4s;white-space:nowrap}.x-off.on{opacity:1;transform:translate(-50%,0)}
+
+/* ── scroll story hero (sx-) ── */
+.sx{position:relative;height:720vh}
+.sx-pin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);max-width:1240px;margin:0 auto;padding:0 max(clamp(20px,5vw,60px),var(--safe-l))}
+.sx-copy{position:relative;z-index:3}
+.sx-cap{position:absolute;left:0;right:0;top:50%;opacity:0;visibility:hidden;translate:0 -50%}
+.sx-cap h1,.sx-cap h2{font-family:var(--fd);font-size:clamp(30px,min(4.6vw,8.4vh),64px);font-weight:700;line-height:1.08;letter-spacing:-.02em;margin-bottom:18px;text-wrap:balance}
+.sx-cap em{font-style:italic;color:var(--accent)}
+.sx-cap p{font-size:clamp(15px,1.5vw,18px);color:var(--text-muted);font-weight:300;max-width:440px}
+.sx-act{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;margin-top:26px}
+.sx-stage{position:relative;min-width:0;perspective:1400px}
+.sx-world{position:absolute;left:50%;top:53%;width:0;height:0;transform-style:preserve-3d}
+.sx-b,.sx-b i{position:absolute;transform-style:preserve-3d}
+.sx-phone{position:absolute}
+.sx-b{left:-100px;top:-150px;width:200px;height:300px;--c:color-mix(in srgb,var(--a),var(--b) 42%);--edge:repeating-linear-gradient(90deg,#f5f0e8 0 2px,#d8cfbd 2px 3px)}
+.sx-b i{font-style:normal;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden}
+.sx-front{inset:0;transform:translateZ(calc(var(--t) / 2));background:linear-gradient(90deg,rgba(0,0,0,.34) 0 9px,rgba(255,255,255,.14) 9px 11px,transparent 16px),linear-gradient(155deg,var(--b),var(--c) 45%,var(--a));border-radius:2px 6px 6px 2px;padding:34px 24px 28px 32px;display:flex!important;flex-direction:column;justify-content:space-between;color:#f5f0e8}
+.sx-front::after{content:'';position:absolute;inset:14px 12px 14px 22px;border:1px solid rgba(245,240,232,.34)}
+.sx-front b{font-family:var(--fd);font-size:27px;line-height:1.18;font-weight:500}
+.sx-front small{font-size:13px;opacity:.78;letter-spacing:.04em}
+.sx-spine{left:calc(var(--t) / -2);top:0;width:var(--t);height:300px;transform:rotateY(-90deg);color:#f5f0e8;background:linear-gradient(90deg,rgba(0,0,0,.38),rgba(255,255,255,.16) 32%,transparent 62%,rgba(0,0,0,.3)),var(--c)}
+.sx-spine::before,.sx-spine::after{content:'';position:absolute;left:0;right:0;height:7px;border-block:1px solid rgba(232,205,150,.75)}
+.sx-spine::before{top:20px}.sx-spine::after{bottom:20px}
+.sx-spine span{position:absolute;inset:36px 0;writing-mode:vertical-rl;display:flex;align-items:center;justify-content:center;font-family:var(--fd);font-size:16px;font-weight:500;white-space:nowrap;letter-spacing:.02em}
+.sx-side{left:calc(200px - var(--t) / 2 - 5px);top:4px;width:var(--t);height:292px;transform:rotateY(90deg);background:var(--edge)}
+.sx-top,.sx-bot{left:0;width:195px;height:var(--t);background:repeating-linear-gradient(0deg,#f5f0e8 0 2px,#d8cfbd 2px 3px);border-left:6px solid var(--a)}
+.sx-top{top:calc(4px - var(--t) / 2);transform:rotateX(90deg)}.sx-bot{top:calc(296px - var(--t) / 2);transform:rotateX(-90deg)}
+.sx-back{inset:0;transform:rotateY(180deg) translateZ(calc(var(--t) / 2));background:var(--a);border-radius:6px 2px 2px 6px}
+.sx-shadow{position:absolute;left:-210px;top:218px;width:420px;height:60px;border-radius:50%;background:radial-gradient(closest-side,rgba(28,25,21,.34),transparent)}
+.sx-grid{position:absolute;left:10px;right:10px;top:141px;display:grid;grid-template-columns:repeat(3,84px);gap:4px 6px;justify-content:center}
+.sx-cv{position:relative;height:126px;transition:filter .3s}
+.sx-cv .sx-front{position:absolute;left:0;top:0;right:auto;bottom:auto;width:200px;height:300px;transform:scale(.42);transform-origin:0 0}
+.sx-cv .sx-front small{opacity:1}
+.sx-cv u{position:absolute;right:6px;bottom:6px;width:8px;height:8px;border-radius:50%}
+.ptc{display:none}
+.sx-phone{left:-155px;top:-310px;width:310px;height:620px;border-radius:46px;background:#100e0b;padding:10px;box-shadow:0 40px 80px rgba(28,25,21,.3)}
+.sx-scr{position:relative;width:290px;height:600px;border-radius:37px;overflow:hidden;background:var(--app-bg);color:var(--app-text);transition:background .5s,color .5s}
+.sx-scr.light{background:var(--bg);color:var(--text)}
+.sx-ui{position:absolute;left:15px;right:15px;top:0}
+.sx-isl{position:absolute;left:100px;top:10px;width:90px;height:26px;border-radius:20px;background:#000}
+.sx-hd{position:absolute;top:52px;left:0;right:0;display:flex;justify-content:space-between;align-items:baseline}
+.sx-hd b{font-family:var(--fd);font-size:22px}.sx-hd small{font-size:11px;color:var(--app-muted)}
+.sx-pills{position:absolute;top:94px;display:flex;gap:6px}
+.sx-pills span{font-size:11px;padding:5px 11px;border-radius:100px;border:1px solid rgba(122,112,104,.35);color:var(--app-muted)}
+.sx-pills span.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.sx-sheet{position:absolute;left:0;right:0;bottom:0;z-index:2;border-radius:26px 26px 0 0;background:var(--app-card);border-top:1px solid var(--app-border);color:var(--app-text);padding:10px 22px 34px;box-shadow:0 -14px 30px rgba(0,0,0,.35);visibility:hidden}
+.sx-grab{display:block;width:36px;height:4px;border-radius:4px;background:var(--app-border);margin:0 auto 18px;filter:brightness(1.8)}
+.sx-row{display:flex;gap:16px;align-items:flex-end}
+.sx-thumb{position:relative;flex:none;width:68px;height:102px}
+.sx-thumb .sx-front{position:absolute;left:0;top:0;right:auto;bottom:auto;width:200px;height:300px;transform:scale(.34);transform-origin:0 0}
+.sx-thumb .sx-front small{opacity:1}
+.sx-sheet h3{font-family:var(--fd);font-size:20px;font-weight:700;line-height:1.2}
+.sx-by{display:block;font-size:13px;color:var(--app-dim);margin:4px 0 10px}
+.sx-tag{display:inline-block;font-size:11px;font-weight:500;padding:3px 11px;border-radius:100px;background:var(--accent);color:#fff}
+.sx-sheet p{font-size:14px;line-height:1.6;color:var(--app-text);margin:18px 0 20px}
+.sx-track{height:6px;border-radius:6px;background:var(--app-border);overflow:hidden;margin-bottom:9px}
+.sx-track i{display:block;height:100%;background:var(--accent);transform-origin:left}
+.sx-meta{display:flex;justify-content:space-between;font-size:12px;color:var(--app-dim);font-variant-numeric:tabular-nums}
+.sx-dots{position:absolute;right:14px;top:50%;translate:0 -50%;display:flex;flex-direction:column;gap:9px}
+.sx-dots i{width:6px;height:6px;border-radius:6px;background:var(--border-strong);transition:height .3s,background .3s}
+.sx-dots i.on{height:20px;background:var(--accent)}
+.sx-hint{position:absolute;left:50%;bottom:calc(var(--safe-b) + 14px);translate:-50% 0;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--text-muted);white-space:nowrap}
+@media(max-width:820px){
+  .sx-pin{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,41%) minmax(0,59%)}
+  .sx-cap{top:calc(var(--safe-t) + 84px);translate:none;text-align:center}
+  .sx-cap h1,.sx-cap h2{font-size:clamp(28px,8vw,44px);margin-bottom:10px}
+  .sx-cap p{font-size:14px;margin:0 auto;line-height:1.5}
+  .sx-act{justify-content:center;margin-top:14px}.sx-act .btn-ghost{display:none}
+  .sx-dots{right:8px;top:72%}
+}
+@media(prefers-reduced-motion:reduce){.sx{height:auto}.sx-pin{position:relative;min-height:640px}.sx-dots,.sx-hint{display:none}}
+@media(min-width:821px){.sx-world{top:calc(50% + 40px)}}
 </style>
 </head>
 <body>
@@ -522,44 +594,21 @@ footer{background:var(--text);padding:40px max(clamp(20px,5vw,60px),var(--safe-l
   <a href="https://aniketbrainstorms.github.io/tsundoku/app.html" class="nav-cta" target="_blank" rel="noopener">Open App <i>↗</i></a>
 </nav>
 
-<!-- ═══ 1 · HERO — the photo becomes a screenshot ═══ -->
-<header class="hero" id="hero">
-  <div class="hero-in">
-    <div>
-      <div class="rv"><div class="hero-label"><i></i>Free forever · no credit card</div></div>
-      <h1 class="rv d1">you own more books<br>than you've read. <em>good.</em></h1>
-      <p class="hero-sub rv d2">tsundoku is a screenshot of your shelf — a calm place to keep track of what you own, what you're reading and what you'd like to buy. <strong>the real books are the point.</strong></p>
-      <div class="hero-tag rv d2">no streaks, no goals, no guilt</div>
-      <div class="hero-act rv d3">
-        <a href="https://aniketbrainstorms.github.io/tsundoku/app.html" class="btn" target="_blank" rel="noopener">Start your library <i>→</i></a>
-        <a href="#word" class="btn-ghost">what does it mean? ↓</a>
-      </div>
-    </div>
-    <div class="hs-wrap rv d2" id="hsWrap">
-      <div class="hs-in" id="hsIn">
-        <div class="photo" id="photo">
-          <span class="tape" style="left:20px;transform:rotate(-8deg)"></span><span class="tape" style="right:20px;transform:rotate(7deg)"></span>
-          <div class="photo-in" id="photoIn">
-            <div class="vf" id="vf"><i></i><i></i><i></i><i></i><span>shelf found · 12 books</span></div>
-            <div class="flash" id="flash"></div>
-          </div>
-          <div class="photo-cap">my actual shelf, 2am</div>
+<!-- ═══ 1 · HERO — scroll story: the pile folds into the app ═══ -->
+<header class="sx" id="hero">
+  <div class="sx-pin">
+    <div class="sx-copy" id="sxCopy"></div>
+    <div class="sx-stage" id="sxStage" aria-hidden="true"><div class="sx-world" id="sxWorld">
+      <div class="sx-phone" id="sxPhone"><div class="sx-scr" id="sxScr">
+        <div class="sx-isl"></div>
+        <div class="sx-ui" id="sxUi">
+          <div class="sx-hd"><b>your shelf</b><small>9 books</small></div>
+          <div class="sx-pills"><span class="on">all</span><span>unread</span><span>reading</span><span>read</span></div>
         </div>
-        <span class="hs-cap a">the real thing</span>
-        <div class="ph-wrap hs-phone">
-          <div class="ph"><div class="ph-s">
-            <div class="isl"></div><div class="sb"><span>9:41</span><span>●●● ▮</span></div>
-            <div class="sc on">
-              <div class="sc-top"><h4>your shelf <small id="hsCount">12 books</small></h4></div>
-              <div class="pills"><span class="pill on">all</span><span class="pill">unread</span><span class="pill">reading</span><span class="pill">read</span></div>
-              <div class="grid3 pop" id="hsGrid"></div>
-              <div class="toast" id="hsToast">kept. no rush.</div>
-            </div>
-          </div></div>
-        </div>
-        <span class="hs-cap b">a screenshot of it</span>
-      </div>
-    </div>
+      </div></div>
+    </div></div>
+    <div class="sx-dots" id="sxDots" aria-hidden="true"></div>
+    <div class="sx-hint" id="sxHint">scroll ↓</div>
   </div>
 </header>
 
@@ -814,25 +863,125 @@ function shelfPhoto(el, rows, width) {
   }
 }
 
-/* ═══ 1 · HERO ═══ */
+/* ═══ 1 · HERO — scroll story (sx-) ═══
+   Change the words or add a beat: edit STORY. `at` is where it starts (0 to 1). */
 (() => {
-  const wrap = $('#hsWrap'), inner = $('#hsIn');
-  shelfPhoto($('#photoIn'), 2, 312);
-  $('#hsGrid').innerHTML = cells(12);
-  const covs = $$('#hsGrid .cv'), vf = $('#vf'), fl = $('#flash'), photo = $('#photo'), toast = $('#hsToast');
-  const doFit = () => fit(wrap, inner, 580, 560); addEventListener('resize', doFit); doFit();
-  guard($('#hero'), async live => {
-    covs.forEach(c => c.classList.remove('on')); vf.classList.remove('on'); photo.classList.remove('snap'); toast.classList.remove('on');
-    if (!await W(live, 900)) return;
-    vf.classList.add('on');
-    if (!await W(live, 1300)) return;
-    anim(fl, [{ opacity:0 }, { opacity:.92, offset:.22 }, { opacity:0 }], { duration:460 });
-    photo.classList.add('snap'); vf.classList.remove('on');
-    if (!await W(live, 420)) return;
-    for (const c of covs) { c.classList.add('on'); if (!await W(live, 85)) return; }
-    toast.classList.add('on');
-    await W(live, 4800);
+  const APP = 'https://aniketbrainstorms.github.io/tsundoku/app.html';
+  const cta = t => `<div class="sx-act"><a href="${APP}" class="btn" target="_blank" rel="noopener">${t} <i>→</i></a><a href="#word" class="btn-ghost">what does it mean? ↓</a></div>`;
+  const STORY = [
+    { at:0,   h:'you own more books<br>than you’ve read. <em>good.</em>', p:'a calm place to keep track of what you own, what you’re reading and what you’d like to buy.', x:cta('Start your library') },
+    { at:.13, h:'every one of them, <em>on purpose.</em>', p:'the nightstand tower, the gift, the “just one more”. none of them are late.' },
+    { at:.34, h:'the pile folds into <em>your shelf.</em>', p:'search, scan the barcode or paste a whole list. every cover lands in one quiet grid.' },
+    { at:.56, h:'one dot says <em>where you are.</em>', p:'unread, reading or read. filter to what you’re in the middle of.' },
+    { at:.70, h:'stop anywhere. <em>pick up there.</em>', p:'your page, a short summary and the book’s details, one swipe up.' },
+    { at:.86, h:'the real books <em>are the point.</em>', p:'light or dark, it’s just a screenshot of your shelf. no streaks, no goals, no guilt.', x:cta('Start your library') }
+  ];
+
+  const sec = $('#hero'), stage = $('#sxStage'), world = $('#sxWorld'), phone = $('#sxPhone'), scr = $('#sxScr'), ui = $('#sxUi');
+  const copy = $('#sxCopy'), dots = $('#sxDots'), hint = $('#sxHint');
+  copy.innerHTML = STORY.map((s, i) => { const tag = i ? 'h2' : 'h1'; return `<div class="sx-cap"><${tag}>${s.h}</${tag}><p>${s.p}</p>${s.x || ''}</div>`; }).join('');
+  dots.innerHTML = STORY.map(() => '<i></i>').join('');
+  const caps = [...copy.children], marks = [...dots.children];
+
+  const T = [56, 44, 62, 48, 40, 54, 66, 42, 50];
+  const STATUS = ['', 'reading', '', 'read', '', 'read', 'reading', '', ''];
+  const shadow = document.createElement('div'); shadow.className = 'sx-shadow'; world.prepend(shadow);
+  const books = BOOKS.slice(0, 9).map((b, i) => {
+    const el = document.createElement('div'); el.className = 'sx-b';
+    el.style.cssText = `--a:${pal(i)[0]};--b:${pal(i)[1]};--t:${T[i]}px`;
+    el.innerHTML = `<i class="sx-back"></i><i class="sx-spine"><span>${b[0]}</span></i><i class="sx-side"></i><i class="sx-top"></i><i class="sx-bot"></i><i class="sx-front"><b>${b[0]}</b><small>${b[1]}</small></i>`;
+    world.appendChild(el); return el;
   });
+  /* flat covers take over once the books land, so the screen stays sharp */
+  const grid = document.createElement('div'); grid.className = 'sx-grid';
+  grid.innerHTML = BOOKS.slice(0, 9).map((b, i) => `<div class="sx-cv" style="--a:${pal(i)[0]};--b:${pal(i)[1]};--c:color-mix(in srgb,var(--a),var(--b) 42%)"><i class="sx-front" style="font-style:normal"><b>${b[0]}</b><small>${b[1]}</small></i><u></u></div>`).join('');
+  scr.insertBefore(grid, scr.firstChild);
+  const sheet = document.createElement('div'); sheet.className = 'sx-sheet';
+  sheet.innerHTML = `<i class="sx-grab"></i>
+    <div class="sx-row"><div class="sx-thumb" style="--a:${pal(1)[0]};--b:${pal(1)[1]};--c:color-mix(in srgb,var(--a),var(--b) 42%)"><i class="sx-front" style="font-style:normal"><b>${BOOKS[1][0]}</b><small>${BOOKS[1][1]}</small></i></div>
+    <div><h3>the midnight library</h3><span class="sx-by">matt haig</span><span class="sx-tag">reading</span></div></div>
+    <p>between life and death, a woman finds a library where every book is a life she could have lived.</p>
+    <div class="sx-track"><i></i></div><div class="sx-meta"><span class="sx-pg"></span><span class="sx-pc"></span></div>`;
+  scr.appendChild(sheet);
+  const fill = $('.sx-track i', sheet), page = $('.sx-pg', sheet), pct = $('.sx-pc', sheet), pills = $$('.sx-pills span', ui), cvs = $$('.sx-cv', grid), ud = cvs.map(c => $('u', c));
+
+  const clamp = v => Math.min(1, Math.max(0, v));
+  const ease = v => v * v * (3 - 2 * v);
+  const span = (p, a, b) => ease(clamp((p - a) / (b - a)));
+  const mix = (a, b, t) => a.map((v, k) => v + (b[k] - v) * t);
+
+  /* pose = [x, y, z, rotateX, rotateY, rotateZ, scale, depth] */
+  const W = [1.04, .97, 1, .9, .95, 1.02, .93, .88, .96];
+  const J = [-4, 3, -2, 5, -5, 2, -3, 4, -1];
+  const Y = T.map((t, i) => 236 - T.slice(0, i).reduce((a, v, k) => a + v * W[k], 0) - t * W[i] / 2);
+  const STACK = i => [J[i] * 3, Y[i], 0, 76, 0, -90 + J[i] * 1.6, W[i], 1];
+  const CLOUD = [[-105,-215,40,12,-32,-12],[60,-250,-90,-8,28,9],[125,-120,70,16,38,14],[-130,-55,-60,-14,30,-8],[5,-85,120,6,-18,4],[115,60,-40,10,-36,11],[-110,120,80,-10,24,-14],[35,180,30,14,-28,7],[-20,35,-140,-6,40,-4]];
+  const FLOAT = i => [...CLOUD[i], .5, 1];
+  const WALL = i => [(i % 3 - 1) * 112, (Math.floor(i / 3) - 1) * 162, 50, 0, -10, 0, .5, .7];
+  const GRID = i => [(i % 3 - 1) * 90, -96 + Math.floor(i / 3) * 130, 0, 0, 0, 0, .42, .04];
+
+  let fit3 = 1;
+  function render(p) {
+    const landed = p >= .53 ? 1 : 0;
+    books.forEach((el, i) => {
+      const d = (8 - i) * .006;
+      let s = mix(STACK(i), FLOAT(i), span(p, .04 + d, .22 + d));
+      s = mix(s, WALL(i), span(p, .25 + d, .37 + d));
+      s = mix(s, GRID(i), span(p, .41 + d, .52));
+      el.style.transform = `translate3d(${s[0]}px,${s[1]}px,${s[2]}px) rotateX(${s[3]}deg) rotateY(${s[4]}deg) rotateZ(${s[5]}deg) scale3d(${s[6]},${s[6]},${s[7] * s[6]})`;
+      $$('.sx-front b, .sx-front small', el).forEach(n => n.style.opacity = span(p, .06, .14));
+      el.style.display = landed ? 'none' : '';
+    });
+    grid.style.opacity = landed;
+    shadow.style.opacity = 1 - span(p, .02, .1);
+    const inT = span(p, .33, .47);
+    phone.style.opacity = span(p, .33, .36);
+    /* once landed, drop all 3D so text is drawn flat and sharp */
+    world.style.transformStyle = landed ? 'flat' : '';
+    world.style.transform = landed ? `scale(${fit3})` : `scale3d(${fit3},${fit3},${fit3})`;
+    phone.style.transform = landed ? 'none' : `translate3d(0,${(1 - inT) * 700}px,${-1 - (1 - inT) * 120}px) rotateY(${(1 - inT) * -35}deg)`;
+    ui.style.opacity = span(p, .52, .555);
+    const dot = span(p, .56, .6), reading = p > .63 && p < .70;
+    ud.forEach((u, i) => { u.style.opacity = dot; u.style.background = STATUS[i] === 'reading' ? 'var(--accent)' : STATUS[i] === 'read' ? 'var(--green)' : '#f5f0e866'; });
+    cvs.forEach((c, i) => { c.style.filter = reading && STATUS[i] !== 'reading' ? 'brightness(.35)' : ''; });
+    pills.forEach((s, j) => s.classList.toggle('on', j === (reading ? 2 : 0)));
+    const up = span(p, .70, .76) * (1 - span(p, .84, .88));
+    sheet.style.transform = `translateY(${(1 - up) * 105}%)`;
+    sheet.style.visibility = up > .001 ? 'visible' : 'hidden';
+    const read = span(p, .75, .83);
+    fill.style.transform = `scaleX(${.12 + .5 * read})`;
+    const pg = Math.round(36 + 152 * read);
+    page.textContent = `page ${pg} of 304`;
+    pct.textContent = `${Math.round(pg / 3.04)}%`;
+    scr.classList.toggle('light', p > .93);
+
+    let act = 0; STORY.forEach((s, i) => { if (p >= s.at) act = i; });
+    caps.forEach((c, i) => {
+      const a = STORY[i].at, b = STORY[i + 1] ? STORY[i + 1].at : 2;
+      const o = (i ? span(p, a, a + .03) : 1) * (1 - span(p, b - .03, b));
+      c.style.opacity = o; c.style.visibility = o > .01 ? 'visible' : 'hidden';
+      $$('h1,h2,p,.sx-act', c).forEach((n, k) => n.style.translate = `0 ${(p < a + .03 ? 1 : -1) * (1 - o) * (26 + k * 14)}px`);
+    });
+    marks.forEach((m, i) => m.classList.toggle('on', i === act));
+    hint.style.opacity = 1 - span(p, .01, .05);
+  }
+
+  function size() {
+    fit3 = Math.min(1.15, stage.clientWidth / 370, innerWidth > 820 ? (stage.clientHeight - 110) / 620 : stage.clientHeight / 690);
+  }
+  const target = () => clamp(-sec.getBoundingClientRect().top / (sec.offsetHeight - innerHeight || 1));
+  let shown = 0, raf = 0;
+  function tick() {
+    const t = target(); shown += (t - shown) * .14;
+    if (Math.abs(t - shown) < .0005) shown = t;
+    render(shown);
+    raf = shown === t ? 0 : requestAnimationFrame(tick);
+  }
+  addEventListener('resize', () => { size(); render(shown); });
+  size();
+  if (REDUCE) { render(.55); caps.forEach((c, i) => { c.style.opacity = i ? 0 : 1; c.style.visibility = i ? 'hidden' : 'visible'; }); return; }
+  addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(tick); }, { passive:true });
+  shown = target(); render(shown);
 })();
 
 /* ═══ 2 · SCATTER ═══ */
